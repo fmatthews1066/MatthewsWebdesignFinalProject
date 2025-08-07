@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="homepage" content="Microlite 20 toolkit">
+        <title>Microlite 20 toolkit: Home</title>
+           <link rel="stylesheet" href="stylesheet.css">
+        <!--Inline styling for elements-->
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            
+            table {
+                text-align: center;
+                border-spacing: 20px;
+                justify-content: center;
+                border-collapse: collapse;
+            }
+    
+
+
+            .main {
+                display: flex;
+                
+            }
+
+
+            .sidebar {
+                flex: 30%
+                
+            }
+
+
+            .aboutme { 
+                flex: 70%
+            }
+
+
+            .footer {
+                padding: 20px;
+                text-align: center;
+                background: lightslategray;
+            }
+
+            @media screen and (max-width: 700px) { .main, .navigation { flex-direction: column; } }
+
+        </style>
+    </head>
+    <body>
+        <div class="header">
+        <header class="header">
+            <h1>Welcome to the Microlite 20 Toolkit</h1>
+            Microlite 20 is a barebones ruleset for a dice based tabletop RPG, like dungeons and dragons, without the complexity <br>
+            and need to spend hundreds of dollars on rule books.
+
+        </header>
+        </div>
+        <div class="navigation">
+            <table style="width: 50%; margin: 30px;">
+                <tr>
+                    <td><a href="index.html">Home</a></td>
+                    <td><a href="diceroller.html">Roll the Dice!</a></td>
+                    <td><a href="Charactersheet.html">My Character</a></td>
+                    <td><a href="randomencountergenerator.html">Random Encounter Generator</a></td>
+
+
+                </tr>
+            </table>
+
+        <h2>You've encountered a creature...</h2>
+        <p>The creature is a...</p>
+        <p id="Creaturename"></p>
+
+        <p>The creature has this many hit points...</p>
+        <p id="HP"></p>
+
+        <p>The create has an armor class of...</p>
+        <p id="AC"></p>
+
+        <p>The create does this much damage with each attack...</p>
+        <p id="Damage"></p>
+        
+        <blockquote class="quote"  id="quoteText">Loading...</blockquote>
+
+        <p class="author" id="quoteAuthor"></p>
+
+        <button id="creatureGetter"> Encounter a creature</button>
+
+        <script>
+            const Creaturename = document.getElementById('Creaturename');
+            const HP = document.getElementById('HP');
+            const creaturebutton = document.getElementById('creatureGetter');
+            let creature = [];
+
+            creaturebutton.addEventListener("click", function(event){
+            getCreature();
+            })
+
+            function getCreature() {
+
+    
+  //Gets data from website, creates an array, and displays one quote and author randomly from that array
+
+    fetch('creatures.json')
+        .then(res => res.json())
+        .then(creature => {
+         for (let i = 0; i < creature.length; i++) {
+        console.log(creature[i]);  //used to test functionality
+         }
+
+    const Creaturename = document.getElementById("Creaturename");
+    const randomIndex = Math.floor(Math.random() * creature.length);
+
+    Creaturename.textContent = creature[randomIndex].Creaturename
+
+    const HP = document.getElementById("HP");
+
+    HP.textContent = creature[randomIndex].HP
+
+    });
+}
+    </script> 
+
+       
+        
+        <footer>
+            <p>This website is a project created for a webdesign class. It is not meant to be a fully fleshed out version of Microlite 20.<br>
+                If you've somehow stumbled across this and found it useful, don't hesitate to reach out to <br>
+                fmatthews1066@gmail.com
+            </p>
+        </footer>
+    </body>
+</html>

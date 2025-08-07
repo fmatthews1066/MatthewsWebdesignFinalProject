@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Printable Character Sheet <Form:get></Form:get></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+    <table style="border: 1px; border-style: solid; border-collapse: collapse;">
+    <thead><h2>Character Sheet</h2></thead>
+
+                        <tr style="border: 1px; border-style: solid; margin: 30px;">
+                            <td style=" border: 1px; border-style: solid; margin: 30px; padding: 40px;">
+                                Name: <br>
+                                <p id="characterName"></p>
+
+                            </td>
+                            <td style="border: 1px; border-style: solid; margin: 30px; padding: 40px;">
+                                Race: <br>
+                                <p id="race"></p>
+
+                            </td>
+                            <td style="border: 1px; border-style: solid; margin: 30px; padding: 40px;">
+                                Class: <br>
+                                <p id="class"></p>
+
+                            </td>
+                            <td style="border: 1px; border-style: solid; margin: 30px; padding: 40px;">
+                                Level: <br>
+                                <p id="level"></p>
+
+                            </td>
+                        </tr >
+                        <tr style="border: 1px; border-style: dotted; margin: 30px;">
+                            <td style="margin: 30px; padding: 30px;">
+                                Max HP: <br>
+                                <p id="maxHP"></p>
+ 
+                            </td>
+                            <td style="border: 1px; border-style: solid; margin: 30px; padding: 30px;">
+                                Current HP: <br>
+                                <p id="currentHP"></p>
+
+                            </td>
+                            <td style="border: 1px; border-style: solid; margin: 30px; padding: 30px;">
+                                AC: <br>
+                                <p id="AC"></p>
+
+
+                            </td>
+                        </tr>
+                    </table>
+    <h1>Printable Character Sheet</h1> <br>
+    <p id="characterName"></p>
+    <p id="race"></p>
+    <p id="class"></p>
+    <p id="level"></p>
+    <p>Max HP:</p>
+    <p id="maxHP"></p>
+    <p>Current HP:</p>
+    <p id="currentHP"></p>
+    <p id="AC"></p>
+    <script>
+
+        const urlParams = new URLSearchParams (window.location.search);
+        const characterName = urlParams.get("characterName");
+        document.getElementById("characterName").textContent = characterName;
+
+        const race = urlParams.get("race");
+        document.getElementById("race").textContent = race;
+
+        const classType = urlParams.get("class");
+        document.getElementById("class").textContent = classType;
+
+        const level = urlParams.get("level");
+        document.getElementById("level").textContent = level;
+
+        const maxHP = urlParams.get("maxHP");
+        document.getElementById("maxHP").textContent = maxHP;
+
+        const currentHP = urlParams.get("currentHP");
+        document.getElementById("currentHP").textContent = currentHP;
+
+        const AC = urlParams.get("AC");
+        document.getElementById("AC").textContent = AC;
+
+        console.log(currentHP);
+        console.log(maxHP);
+        console.log(12>3)
+        console.log(currentHP < maxHP);
+        let x=currentHP
+        let y=maxHP
+
+        if (x < y){
+             window.alert("Your current HP should not be greater than your max HP!");
+
+        }
+
+       
+/*
+        document.querySelector('form').addEventListener('submit', function(event)
+        //form.onsubmit = function(event)
+        {
+            event.preventDefault();
+
+            const validcustomerName = document.getElementById("customerName");
+
+            if(validcustomerName == "Forrest"){
+                alert("Please enter your name");
+                return;
+            }
+
+            form.submit();
+        }
+*/
+    
+    </script>
+</body>
+</html>
